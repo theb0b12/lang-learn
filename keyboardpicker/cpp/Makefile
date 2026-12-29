@@ -23,5 +23,8 @@ $(TARGET): $(OBJECTS)
 
 clean:
 	$(DEL) $(TARGET) $(OBJECTS)
+
+run: all
+	./$(TARGET)
 	
 .PHONY: all clean
