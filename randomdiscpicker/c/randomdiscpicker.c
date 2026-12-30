@@ -13,7 +13,6 @@ int main() {
     printf("How many discs do you want? \n");
     scanf("%d", &numDiscsWanted);
 
-    char randDiscList[numDiscsWanted][LINE_LEN];
     char discList[MAX_DISCS][LINE_LEN];
 
     FILE *fptr = fopen("disclist.txt", "r");
@@ -23,14 +22,19 @@ int main() {
     }
     fclose(fptr); // CLOSE THE JOHN
 
-    for(int i = 0; i < numDiscsWanted; i++){
-        int x = rand() % count; // 0 to number of discs
-        strcpy(randDiscList[i], discList[x]);
+    // shuffle using fisher-yates
+    int j;
+    char tmp[LINE_LEN];
+    for(int i = count -1; i > 0; i--){
+        j = rand() % (i + 1);
+        strcpy(tmp, discList[j]);
+        strcpy(discList[j], discList[i]);
+        strcpy(discList[i], tmp);
     }
 
     printf("%s\n", "List of discs to use: ");
     for (int j = 0; j < numDiscsWanted; j++) {
-        printf("%s\n", randDiscList[j]);
+        printf("%s", discList[j]);
     }
 
     return 0;
